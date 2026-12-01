@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/plugins/auto_save_backup" >
+        <file>icon.png</file>
+    </qresource>
+</RCC>
