@@ -1,32 +1,20 @@
-Plugin Builder Results
+Auto Save Backup - Plugin para QGIS 3
+=====================================
 
-Your plugin Auto_Save_Backup was created in:
-    C:/Users/user/Documents/codigos/biblioteca_de_codigos/QGIS/plugins\auto_save_backup
+Plugin para realização de backups automáticos e rotativos de arquivos de
+projeto (.qgz/.qgs) e camadas vetoriais selecionadas (ESRI Shapefile).
 
-Your QGIS plugin directory is located at:
-    C:/Users/user/AppData/Roaming/QGIS/QGIS3/profiles/carlos/python/plugins
+Recursos principais:
+- Seleção individual ou em lote das camadas vetoriais do projeto;
+- Intervalo de execução configurável em minutos e opção de backup manual imediato;
+- Controle de retenção (quantidade máxima de cópias mantidas por arquivo);
+- Criação automática da estrutura _backup/projetos e _backup/shapes/<camada>;
+- Escolha opcional de diretório raiz personalizado para os backups.
 
-What's Next:
+Instalação:
+1. Copie a pasta 'auto_save_backup' para o diretório python/plugins do seu
+   perfil ativo no QGIS (Configurações > Perfis de Usuário > Abrir Pasta do Perfil Ativo).
+2. Reinicie o QGIS e ative 'Auto Save Backup' em Complementos > Gerenciar e Instalar Complementos.
 
-  * Copy the entire directory containing your new plugin to the QGIS plugin
-    directory
-
-  * Compile the resources file using pyrcc5
-
-  * Run the tests (``make test``)
-
-  * Test the plugin by enabling it in the QGIS plugin manager
-
-  * Customize it by editing the implementation file: ``auto_save_backup.py``
-
-  * Create your own custom icon, replacing the default icon.png
-
-  * Modify your user interface by opening Auto_Save_Backup_dialog_base.ui in Qt Designer
-
-  * You can use the Makefile to compile your Ui and resource files when
-    you make changes. This requires GNU make (gmake)
-
-For more information, see the PyQGIS Developer Cookbook at:
-http://www.qgis.org/pyqgis-cookbook/index.html
-
-(C) 2011-2018 GeoApt LLC - geoapt.com
+Autor: Carlos André Carvalho da Silva
+Repositório: https://github.com/carlosandre77/auto_save_backup
