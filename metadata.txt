@@ -6,7 +6,15 @@
 name=Auto Save Backup
 qgisMinimumVersion=3.0
 description=creation of automatic copies of data and project
-version=0.1
+version=0.1.1
+changelog=1.0.1
+    - Removed development scripts and test files from the release package to comply with security checks.
+    - Added GPL-3.0 LICENSE file and updated documentation.
+    - Fixed custom icon loading directly from the plugin folder.
+    - Prevented external modification warnings when saving the active QGIS project.
+    1.0.0
+    - Initial release with automated rotating backups for QGIS projects (.qgz/.qgs) and vector layers (Shapefile).
+    - Added support for custom backup directories and per-layer subfolders.
 author=Carlos Adré Carvalho da Silva
 email=karlosandregeo@gmail.com
 
