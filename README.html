@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Auto Save Backup - Plugin QGIS</title>
+  <title>Auto Save Backup - QGIS Plugin</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -46,38 +46,38 @@
 <body>
 
   <h1>Auto Save Backup</h1>
-  <p>Plugin para <strong>QGIS 3.16+</strong> desenvolvido para automatizar cópias de segurança periódicas e rotativas de arquivos de projeto (<code>.qgz</code> / <code>.qgs</code>) e camadas vetoriais selecionadas.</p>
+  <p>Plugin for <strong>QGIS 3.16+</strong> developed to automate periodic and rotating backups of project files (<code>.qgz</code> / <code>.qgs</code>) and selected vector layers.</p>
 
-  <h2>Principais Funcionalidades</h2>
+  <h2>Main Features</h2>
   <ul>
-    <li><strong>Seleção de Camadas:</strong> Escolha uma ou mais camadas vetoriais carregadas no projeto para exportar como Shapefile (<code>.shp</code>) em UTF-8.</li>
-    <li><strong>Backup do Projeto:</strong> Salva cópias versionadas do projeto sem alterar o caminho do arquivo ativo no QGIS.</li>
-    <li><strong>Intervalo e Retenção:</strong> Defina o intervalo em minutos e a quantidade máxima de cópias mantidas, apagando automaticamente os backups mais antigos.</li>
-    <li><strong>Diretório Personalizável:</strong> Salva por padrão na pasta do projeto atual ou em qualquer pasta escolhida pelo usuário.</li>
+    <li><strong>Layer Selection:</strong> Choose one or more vector layers loaded in the project to export as ESRI Shapefile (<code>.shp</code>) in UTF-8.</li>
+    <li><strong>Project Backup:</strong> Saves versioned copies of the project without changing the active file path in QGIS.</li>
+    <li><strong>Interval and Retention:</strong> Set the interval in minutes and the maximum number of copies kept, automatically deleting the oldest backups.</li>
+    <li><strong>Customizable Directory:</strong> Saves to the current project folder by default or to any folder chosen by the user.</li>
   </ul>
 
-  <h2>Organização das Pastas</h2>
+  <h2>Folder Organization</h2>
   <pre>_backup/
 ├── projetos/
-│   └── meu_projeto_AAAAMMDD_HHMMSS.qgz
+│   └── my_project_YYYYMMDD_HHMMSS.qgz
 └── shapes/
-    └── nome_da_camada/
-        ├── nome_da_camada_AAAAMMDD_HHMMSS.shp
-        ├── nome_da_camada_AAAAMMDD_HHMMSS.shx
-        ├── nome_da_camada_AAAAMMDD_HHMMSS.dbf
-        ├── nome_da_camada_AAAAMMDD_HHMMSS.prj
-        └── nome_da_camada_AAAAMMDD_HHMMSS.cpg</pre>
+    └── layer_name/
+        ├── layer_name_YYYYMMDD_HHMMSS.shp
+        ├── layer_name_YYYYMMDD_HHMMSS.shx
+        ├── layer_name_YYYYMMDD_HHMMSS.dbf
+        ├── layer_name_YYYYMMDD_HHMMSS.prj
+        └── layer_name_YYYYMMDD_HHMMSS.cpg</pre>
 
-  <h2>Como Utilizar</h2>
+  <h2>How to Use</h2>
   <ol>
-    <li>Ative o plugin em <strong>Complementos &gt; Gerenciar e Instalar Complementos &gt; Instalados</strong>.</li>
-    <li>Salve o projeto atual no QGIS ou defina um diretório de destino na janela do plugin.</li>
-    <li>Selecione as camadas desejadas, ajuste o intervalo (minutos) e o limite máximo de cópias.</li>
-    <li>Clique em <strong>Iniciar Backup Automático</strong> (ou utilize <strong>Executar Agora</strong> para backup imediato).</li>
+    <li>Enable the plugin under <strong>Plugins &gt; Manage and Install Plugins &gt; Installed</strong>.</li>
+    <li>Save the current project in QGIS or set a destination directory in the plugin window.</li>
+    <li>Select the desired layers, adjust the interval (minutes), and set the maximum copy limit.</li>
+    <li>Click <strong>Start Automatic Backup</strong> (or use <strong>Run Now</strong> for an immediate backup).</li>
   </ol>
 
   <div class="footer">
-    Desenvolvido por <strong>Carlos André Carvalho da Silva</strong> &mdash;
+    Developed by <strong>Carlos André Carvalho da Silva</strong> &mdash;
     <a href="https://github.com/carlosandre77/auto_save_backup">github.com/carlosandre77/auto_save_backup</a>
   </div>
 

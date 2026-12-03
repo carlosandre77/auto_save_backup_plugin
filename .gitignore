@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# PyQt / Qt Designer compiled files
+resources.py
+*_rc.py
+ui_*.py
+
+# QGIS plugin build & distribution
+dist/
+build/
+*.zip
+*.egg-info/
+
+# Environment & IDE files
+.vscode/
+.idea/
+*.bak
+*.swp
+Thumbs.db
+.DS_Store

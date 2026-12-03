@@ -1,20 +1,20 @@
-Auto Save Backup - Plugin para QGIS 3
-=====================================
+Auto Save Backup - Plugin for QGIS 3
+====================================
 
-Plugin para realização de backups automáticos e rotativos de arquivos de
-projeto (.qgz/.qgs) e camadas vetoriais selecionadas (ESRI Shapefile).
+Plugin for automated and rotating backups of project files (.qgz/.qgs)
+and selected vector layers (ESRI Shapefile).
 
-Recursos principais:
-- Seleção individual ou em lote das camadas vetoriais do projeto;
-- Intervalo de execução configurável em minutos e opção de backup manual imediato;
-- Controle de retenção (quantidade máxima de cópias mantidas por arquivo);
-- Criação automática da estrutura _backup/projetos e _backup/shapes/<camada>;
-- Escolha opcional de diretório raiz personalizado para os backups.
+Main features:
+- Individual or batch selection of vector layers in the project;
+- Configurable execution interval in minutes and immediate manual backup option;
+- Retention control (maximum number of copies kept per file);
+- Automatic creation of the _backup/projetos and _backup/shapes/<layer> folder structure;
+- Optional custom root directory selection for backups.
 
-Instalação:
-1. Copie a pasta 'auto_save_backup' para o diretório python/plugins do seu
-   perfil ativo no QGIS (Configurações > Perfis de Usuário > Abrir Pasta do Perfil Ativo).
-2. Reinicie o QGIS e ative 'Auto Save Backup' em Complementos > Gerenciar e Instalar Complementos.
+Installation:
+1. Copy the 'auto_save_backup' folder into the python/plugins directory of your
+   active QGIS profile (Settings > User Profiles > Open Active Profile Folder).
+2. Restart QGIS and enable 'Auto Save Backup' under Plugins > Manage and Install Plugins.
 
-Autor: Carlos André Carvalho da Silva
-Repositório: https://github.com/carlosandre77/auto_save_backup
+Author: Carlos André Carvalho da Silva
+Repository: https://github.com/carlosandre77/auto_save_backup
