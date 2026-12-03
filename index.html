@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Save Backup — Documentação do Plugin QGIS</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --bg: #f8faf9;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      opacity: 0.92;
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin: 0 4px;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      color: var(--primary-dark);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e6f4ea;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    code {
+      background: #eef2f6;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-github {
+      display: inline-block;
+      margin-top: 14px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-github:hover {
+      background: #e6f4ea;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px 20px 40px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Auto Save Backup</h1>
+    <p>Plugin para QGIS 3 que automatiza cópias de segurança periódicas e rotativas de projetos e camadas vetoriais selecionadas.</p>
+    <div>
+      <span class="badge">QGIS 3.16+</span>
+      <span class="badge">PyQGIS</span>
+      <span class="badge">ESRI Shapefile &amp; QGZ/QGS</span>
+    </div>
+    <a class="btn-github" href="https://github.com/carlosandre77/auto_save_backup" target="_blank" rel="noopener">Repositório no GitHub</a>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Visão Geral</h2>
+      <p>O <strong>Auto Save Backup</strong> previne perdas de trabalho durante edições vetoriais e elaboração de projetos no QGIS. Em intervalos configuráveis pelo usuário, o plugin gera cópias versionadas com data e hora (<code>AAAAMMDD_HHMMSS</code>) e gerencia automaticamente a retenção de arquivos antigos para otimizar o uso de armazenamento.</p>
+    </section>
+
+    <section>
+      <h2>Recursos Principais</h2>
+      <ul>
+        <li><strong>Seleção múltipla de camadas:</strong> Escolha individualmente ou em lote quais camadas vetoriais carregadas serão exportadas.</li>
+        <li><strong>Backup sincronizado do projeto:</strong> Salva cópias do arquivo <code>.qgz</code> ou <code>.qgs</code> sem alterar o caminho do projeto ativo nem gerar alertas de modificação externa.</li>
+        <li><strong>Rotação automática de arquivos:</strong> Mantém apenas o limite máximo de cópias definido por projeto e por camada, removendo as versões mais antigas (incluindo <code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code> e <code>.cpg</code>).</li>
+        <li><strong>Diretório padrão ou personalizado:</strong> Utiliza por padrão a pasta do projeto atual, permitindo selecionar qualquer diretório alternativo de destino.</li>
+        <li><strong>Salvamento automático de edição:</strong> Caso uma camada selecionada esteja com a edição aberta, as alterações pendentes são salvas antes da exportação.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Parâmetros de Configuração</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Camadas para backup</strong></td>
+            <td>Lista todas as camadas vetoriais abertas no projeto atual para seleção.</td>
+          </tr>
+          <tr>
+            <td><strong>Diretório de Backup</strong></td>
+            <td>Pasta raiz onde o diretório <code>_backup</code> será criado. Se não alterado, usa a pasta do projeto salvo.</td>
+          </tr>
+          <tr>
+            <td><strong>Incluir arquivo de projeto</strong></td>
+            <td>Quando marcado, salva cópias versionadas do <code>.qgz</code> ou <code>.qgs</code> em <code>_backup/projetos/</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Intervalo (minutos)</strong></td>
+            <td>Frequência de execução automática (de 1 minuto até 1440 minutos / 24h).</td>
+          </tr>
+          <tr>
+            <td><strong>Quantidade máxima</strong></td>
+            <td>Número máximo de backups mantidos por arquivo antes da exclusão automática dos mais antigos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Estrutura de Pastas Gerada</h2>
+      <p>Cada execução organiza os arquivos separando projetos e criando uma subpasta individual para cada camada vetorial:</p>
+      <pre>diretorio_destino/
+└── _backup/
+    ├── projetos/
+    │   └── projeto_20261203_091500.qgz
+    └── shapes/
+        ├── perimetro_imovel/
+        │   ├── perimetro_imovel_20261203_091500.shp
+        │   ├── perimetro_imovel_20261203_091500.shx
+        │   ├── perimetro_imovel_20261203_091500.dbf
+        │   ├── perimetro_imovel_20261203_091500.prj
+        │   └── perimetro_imovel_20261203_091500.cpg
+        └── hidrografia/
+            └── hidrografia_20261203_091500.shp</pre>
+    </section>
+
+    <section>
+      <h2>Como Utilizar</h2>
+      <ol>
+        <li>Abra seu projeto salvo no QGIS (<code>.qgz</code> ou <code>.qgs</code>) ou defina um diretório de destino na janela do plugin.</li>
+        <li>Clique no ícone <strong>Auto Save Backup</strong> na barra de ferramentas (ou acesse <strong>Complementos &gt; Auto Save Backup</strong>).</li>
+        <li>Marque as camadas vetoriais desejadas e escolha se deseja incluir o arquivo de projeto.</li>
+        <li>Configure o <strong>intervalo em minutos</strong> e a <strong>quantidade máxima de backups</strong> mantidos.</li>
+        <li>Clique em <strong>Iniciar Backup Automático</strong> (ou use <strong>Executar Agora</strong> para gerar uma cópia imediata).</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    Desenvolvido por <strong>Carlos André Carvalho da Silva</strong> &bull;
+    <a href="https://github.com/carlosandre77/auto_save_backup" target="_blank" rel="noopener">Código-fonte no GitHub</a>
+  </footer>
+
+</body>
+</html>
