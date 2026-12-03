@@ -238,14 +238,27 @@
             └── hidrografia_20261203_091500.shp</pre>
     </section>
 
-    <section>
+<section>
       <h2>Como Utilizar</h2>
+      <p>Com o projeto salvo no QGIS (<code>.qgz</code> ou <code>.qgs</code>), clique no ícone do <strong>Auto Save Backup</strong> na barra de ferramentas (ou aceda a <strong>Complementos &gt; Auto Save Backup</strong>) e siga os passos abaixo:</p>
       <ol>
-        <li>Abra seu projeto salvo no QGIS (<code>.qgz</code> ou <code>.qgs</code>) ou defina um diretório de destino na janela do plugin.</li>
-        <li>Clique no ícone <strong>Auto Save Backup</strong> na barra de ferramentas (ou acesse <strong>Complementos &gt; Auto Save Backup</strong>).</li>
-        <li>Marque as camadas vetoriais desejadas e escolha se deseja incluir o arquivo de projeto.</li>
-        <li>Configure o <strong>intervalo em minutos</strong> e a <strong>quantidade máxima de backups</strong> mantidos.</li>
-        <li>Clique em <strong>Iniciar Backup Automático</strong> (ou use <strong>Executar Agora</strong> para gerar uma cópia imediata).</li>
+        <li>
+          <strong>1. Selecione as camadas para backup:</strong> Marque individualmente as camadas vetoriais desejadas na lista ou utilize os botões <em>Selecionar Todas</em> e <em>Desmarcar Todas</em>. Caso adicione novas camadas ao projeto enquanto a janela estiver aberta, clique em <em>Atualizar Lista</em>.
+        </li>
+        <li>
+          <strong>2. Diretório de Backup:</strong> Mantenha o campo em branco para gravar na pasta do projeto atual (padrão) ou clique em <em>Procurar...</em> para escolher outra pasta de destino. A subpasta <code>_backup</code> será criada automaticamente nesse local.
+        </li>
+        <li>
+          <strong>3. Parâmetros de Backup:</strong>
+          <ul>
+            <li>Marque <em>Incluir arquivo de projeto (.qgz/.qgs) no backup</em> se quiser versionar também o ficheiro do projeto.</li>
+            <li>Defina o <em>Intervalo entre backups (minutos)</em> (ex.: <code>10</code> minutos).</li>
+            <li>Defina a <em>Quantidade máxima de backups mantidos</em> (ex.: <code>5</code> cópias). Ao atingir esse limite, a versão mais antiga é removida automaticamente a cada novo ciclo.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Execução e Monitorização:</strong> Clique em <em>Iniciar Backup Automático</em> para ativar a rotina (o indicador mudará para <strong>Status: Ativo</strong>). A qualquer momento, pode clicar em <em>Executar Agora</em> para gerar uma cópia imediata sem aguardar o temporizador ou em <em>Parar</em> para interromper o ciclo automático.
+        </li>
       </ol>
     </section>
 
